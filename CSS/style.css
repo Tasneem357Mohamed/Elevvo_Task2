@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Agdasima:wght@400;700&family=Arima:wght@100..700&family=Creepster&family=Dancing+Script:wght@400..700&family=Epunda+Slab:ital,wght@0,300..900;1,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&family=Rubik+Wet+Paint&family=Satisfy&family=Zilla+Slab:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
+*
+{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+:root
+{
+    --color-background:#746d8b;
+    --color-shadow: #150d22;
+    --color-base: #2C2638;
+    --color-gray: #3B354E;
+    --color-purple:#6D55B2;
+    --white: #FFFFFF;
+}
+body
+{
+    background-color: var(--color-background);
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+main
+{
+    width: 85%;
+    height: 85%;
+    background-color: var(--color-base);
+    border-radius: 15px;
+    box-shadow: 0 0 7px 0 var(--color-shadow);
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 21px;
+    overflow: scroll;
+    scrollbar-width: none;
+}
+.child-1,
+.child-2
+{
+    border-radius: 15px;
+    height: 100%;
+}
+.child-1
+{
+    background-image: url(../images/background-image.jpeg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    position: relative;
+}
+.logo-name
+{
+    position: absolute;
+    left: 20px;
+    top: 15px;
+    font-size: 35px;
+    color: var(--white);
+    font-family: "Rubik Wet Paint", system-ui;
+    font-weight: 400;
+}
+.below
+{
+    width: 50%;
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.slogan h3
+{
+    text-transform: capitalize;
+    font-weight: 400;
+    font-size: 23px;
+    color: var(--white);
+    font-family: "Arima", system-ui;
+}
+.error-message {
+    color: red;
+    font-size: 20px;
+    font-family: 'Arima', system-ui;
+    text-align: center;
+    margin: 15px 0;
+}
+.child-2
+{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+.title
+{
+    color: var(--white);
+    font-size: 40px;
+    text-align: center;
+    font-family: "Arima", system-ui;
+}
+form
+{
+    width: 80%;
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-content: center;
+    align-items: center;
+    row-gap: 15px;
+} 
+.full-name
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+}
+input,
+select,
+textarea
+{
+    padding: 10px;
+    width: 100%;
+    border: 1px solid var(--color-purple);
+    border-radius: 8px;
+    background-color: var(--color-gray);
+    box-shadow: 0 0 5px 0 var(--color-purple);
+    font-size: 17px;
+    font-family: "Arima", system-ui;
+    color: var(--white);
+    transition: all 0.75s ease;
+}
+input::placeholder,
+textarea::placeholder,
+select::placeholder
+{
+    color: var(--white);
+}
+input:hover,
+select:hover,
+textarea:hover,
+input:focus,
+select:focus,
+textarea:focus
+{
+    outline: none;
+    box-shadow: none;
+    background-color: var(--color-purple);
+    border: 1px solid var(--white);
+    transform: translateY(-4px);
+}
+.submit-button
+{
+    margin-top: 20px;
+}
+.submit-button input
+{
+    background-color: var(--color-purple);
+}
+.submit-button input:hover,
+.submit-button input:focus
+{
+    background-color: var(--color-gray);
+    border: 1px solid var(--color-purple);
+    box-shadow: 0 0 5px 0 var(--color-purple);
+}
+@media (max-width:500px)
+{
+    .full-name
+    {
+        display: grid;
+        grid-template-columns: 1fr;
+        row-gap: 18px;
+    }
+    main
+    {
+        grid-template-columns: 1fr;
+        height: 100%;
+        width: 100%;
+        border-radius: 0;
+    }
+    body
+    {
+        background-color: var(--color-base);
+    }
+}
+@media (max-width:940px)
+{
+    main
+    {
+        grid-template-columns: 1fr;
+    }
+    .child-1
+    {
+        display: none;
+    }
+    form
+    {
+        width: 100%;
+    }
+    .submit-button
+    {
+        margin-bottom: 20px;
+    }
+}
